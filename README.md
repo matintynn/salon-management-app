@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nail Salon Staff Assignment System (MVP)
 
-## Getting Started
+Next.js + TypeScript scheduling system for nail salon reception workflow.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Implemented MVP
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Daily calendar view (10:00 AM to 8:00 PM) with one column per checked-in staff.
+- Staff check-in modal with sequence-based rotation order.
+- Group booking modal with multi-customer add flow.
+- Automatic assignment rules:
+	- Waxing + price < $25 → last waxing-qualified staff in rotation, keep position.
+	- Non-waxing + price < $25 → last qualified staff in rotation, keep position.
+	- Price >= $25 → next qualified staff in rotation, then move to end.
+- Availability-aware placement with next available slot detection.
+- Drag-and-drop booking movement between staff and time.
+- Booking resize handle for duration updates.
+- Conflict prevention and warning messages.
+- Edit/delete booking modal.
+- Current-time red indicator line.
+- LocalStorage persistence for staff state, rotation, and bookings.
 
-## Learn More
+## Data Sources
 
-To learn more about Next.js, take a look at the following resources:
+- Staff seed data: `src/lib/data.ts`
+- Services seed data: `src/lib/data.ts`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Core Modules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Assignment engine: `src/lib/assignment.ts`
+- Time helpers: `src/lib/time.ts`
+- Domain types: `src/lib/types.ts`
+- UI page: `src/app/page.tsx`
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This version is frontend-only (no backend).
+- Data persists per browser using localStorage key: `salon-scheduler-v1`.
